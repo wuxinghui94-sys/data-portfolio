@@ -43,8 +43,7 @@ footer{text-align:center;font-size:12.5px;color:var(--t3);padding:16px;border-to
     <span style="font-weight:600;color:#e2e8f0;">吴幸晖 · 商业数据分析作品集</span>
   </div>
   <div style="font-size:12px;color:#cbd5e1;background:rgba(255,255,255,0.08);padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">
-    🛡️ <strong>纯仿真演示版</strong>：业务场景已泛化为「在线教育 / SaaS 订阅体验营」，全量数据均由算法独立随机仿真生成，零真实商业数据与个人隐私
-  </div>
+    🛡️ <strong>合规脱敏说明</strong>：本报告分析框架、指标口径与核心业务结论方向还原自真实工作实战；为遵守企业数据安全规范，公开版已对业务题材、人员姓名及绝对数值作泛化与仿真脱敏处理。</div>
 </div>
 
 <div class="wrap"><div class="container">
@@ -76,33 +75,43 @@ footer{text-align:center;font-size:12.5px;color:var(--t3);padding:16px;border-to
   </div>
 
   <div class="card">
-    <div class="sec-title">二、地域能级分布与 Top 16 成交城市矩阵</div>
+    <div class="sec-title">二、反直觉诊断：各城市能级「线索占比 vs 成交占比」与 TGI 偏好指数</div>
+    <p style="font-size:13.5px;color:var(--t2);margin-bottom:16px;">
+      商业分析不能只看“哪类人群成交绝对人数多”，而必须用 <strong>TGI 偏好指数 = (该人群成交占比 ÷ 该人群线索占比) × 100</strong> 衡量边际转化效率：<strong>TGI &gt; 110 代表高转化溢价区（应加预算），TGI &lt; 85 代表预算损耗黑洞（应砍预算或收紧定向）</strong>。
+    </p>
     <div class="g2">
       <div>
-        <div class="chart-wrap" style="height:240px;"><canvas id="tierChart"></canvas></div>
-        <p style="font-size:13px;color:var(--t2);margin-top:10px;">
-          📍 <strong>地域洞察</strong>：一线（29.5%）与新一线/二线城市（34.7%）合计贡献超六成高客单成交，对效率工具与系统化方法论付费心智成熟；三线及以下市场（21.6%）客单敏感度较高，更适合先以低门槛体验产品承接转化。
-        </p>
+        <h4 style="font-size:14.5px;margin-bottom:8px;color:var(--t1);">📊 线索消耗占比 vs 成交贡献占比 &amp; TGI 指数</h4>
+        <div class="chart-wrap" style="height:270px;"><canvas id="tierChart"></canvas></div>
+        <div style="margin-top:12px;background:#fef2f2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:0 8px 8px 0;font-size:12.8px;color:#7f1d1d;">
+          <strong>核心异常定位：</strong>三线及以下泛流量吃掉了前端 <strong>34.5%</strong> 的线索预算，但仅贡献 <strong>21.6%</strong> 的成交（<strong>TGI = 63</strong>），拉低大盘整体 ROI；而新一线/二线人群仅占 <strong>26.8%</strong> 线索却贡献 <strong>34.7%</strong> 成交（<strong>TGI = 129</strong>），是性价比最高的扩量主力。
+        </div>
       </div>
       <div>
-        <h4 style="font-size:14.5px;color:var(--accent);margin-bottom:8px;">🏙️ 模拟成交城市 Top 16 排行</h4>
-        <div class="city-grid">
-          <div class="city-card"><span>上海市</span><span class="city-count">462 人</span></div>
-          <div class="city-card"><span>北京市</span><span class="city-count">438 人</span></div>
-          <div class="city-card"><span>深圳市</span><span class="city-count">395 人</span></div>
-          <div class="city-card"><span>广州市</span><span class="city-count">312 人</span></div>
-          <div class="city-card"><span>杭州市</span><span class="city-count">268 人</span></div>
-          <div class="city-card"><span>成都市</span><span class="city-count">224 人</span></div>
-          <div class="city-card"><span>南京市</span><span class="city-count">196 人</span></div>
-          <div class="city-card"><span>武汉市</span><span class="city-count">184 人</span></div>
-          <div class="city-card"><span>苏州市</span><span class="city-count">172 人</span></div>
-          <div class="city-card"><span>重庆市</span><span class="city-count">165 人</span></div>
-          <div class="city-card"><span>西安市</span><span class="city-count">148 人</span></div>
-          <div class="city-card"><span>长沙市</span><span class="city-count">132 人</span></div>
-          <div class="city-card"><span>天津市</span><span class="city-count">118 人</span></div>
-          <div class="city-card"><span>青岛市</span><span class="city-count">106 人</span></div>
-          <div class="city-card"><span>郑州市</span><span class="city-count">98 人</span></div>
-          <div class="city-card"><span>东莞市</span><span class="city-count">92 人</span></div>
+        <h4 style="font-size:14.5px;color:var(--accent);margin-bottom:8px;">📋 城市能级 TGI 与投放预算重配建议</h4>
+        <table style="margin-top:0;margin-bottom:14px;">
+          <thead><tr><th>城市能级</th><th>线索占比</th><th>成交占比</th><th>TGI 指数</th><th>投放决策</th></tr></thead>
+          <tbody>
+            <tr><td><strong>新一线 / 二线</strong></td><td>26.8%</td><td>34.7%</td><td><strong style="color:#059669;">129</strong></td><td><span class="tag-pill" style="background:#ecfdf5;color:#047857;">优先扩量 +20%</span></td></tr>
+            <tr><td><strong>一线 (北上广深)</strong></td><td>24.5%</td><td>29.5%</td><td><strong style="color:#059669;">120</strong></td><td><span class="tag-pill" style="background:#ecfdf5;color:#047857;">稳量控 CAC</span></td></tr>
+            <tr><td><strong>三线及以下</strong></td><td>34.5%</td><td>21.6%</td><td><strong style="color:#dc2626;">63</strong></td><td><span class="tag-pill" style="background:#fef2f2;color:#b91c1c;">收窄定向 -20%</span></td></tr>
+            <tr><td><strong>未标注地域</strong></td><td>14.2%</td><td>14.2%</td><td>100</td><td><span class="tag-pill" style="background:#f1f5f9;color:#475569;">推动字段补全</span></td></tr>
+          </tbody>
+        </table>
+        <h4 style="font-size:13.5px;color:var(--t2);margin-bottom:6px;">🏙️ 模拟成交城市 Top 12（高 TGI 重点投放池）</h4>
+        <div class="city-grid" style="grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px;">
+          <div class="city-card"><span>上海</span><span class="city-count">462</span></div>
+          <div class="city-card"><span>北京</span><span class="city-count">438</span></div>
+          <div class="city-card"><span>深圳</span><span class="city-count">395</span></div>
+          <div class="city-card"><span>广州</span><span class="city-count">312</span></div>
+          <div class="city-card"><span>杭州</span><span class="city-count">268</span></div>
+          <div class="city-card"><span>成都</span><span class="city-count">224</span></div>
+          <div class="city-card"><span>南京</span><span class="city-count">196</span></div>
+          <div class="city-card"><span>武汉</span><span class="city-count">184</span></div>
+          <div class="city-card"><span>苏州</span><span class="city-count">172</span></div>
+          <div class="city-card"><span>重庆</span><span class="city-count">165</span></div>
+          <div class="city-card"><span>西安</span><span class="city-count">148</span></div>
+          <div class="city-card"><span>长沙</span><span class="city-count">132</span></div>
         </div>
       </div>
     </div>
@@ -139,7 +148,7 @@ footer{text-align:center;font-size:12.5px;color:var(--t3);padding:16px;border-to
 window.addEventListener('load',function(){
   new Chart(document.getElementById('ageChart').getContext('2d'),{type:'doughnut',data:{labels:['25-30岁 (29.6%)','31-35岁 (24.8%)','36-40岁 (14.0%)','41岁以上 (16.4%)','25岁以下 (15.2%)'],datasets:[{data:[1563,1309,739,866,803],backgroundColor:['#2563eb','#4f46e5','#7c3aed','#0d9488','#94a3b8'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:12}}}}}});
   new Chart(document.getElementById('occChart').getContext('2d'),{type:'bar',data:{labels:['互联网/运营','电商/商家','企业中层管理','金融/财务','教育/咨询','自由职业','高校/应届'],datasets:[{label:'模拟成交人数',data:[1280,1045,860,640,565,495,395],backgroundColor:'#4f46e5',borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}});
-  new Chart(document.getElementById('tierChart').getContext('2d'),{type:'bar',data:{labels:['一线城市(北上广深)','新一线/二线城市','三线及以下','未标注'],datasets:[{label:'占比 (%)',data:[29.5,34.7,21.6,14.2],backgroundColor:['#1e3a8a','#2563eb','#0ea5e9','#cbd5e1'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'%'}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}}});
+  new Chart(document.getElementById('tierChart').getContext('2d'),{type:'bar',data:{labels:['新一线/二线','一线城市','三线及以下','未标注'],datasets:[{label:'前端线索占比 (%)',data:[26.8,24.5,34.5,14.2],backgroundColor:'#cbd5e1',borderRadius:5,yAxisID:'y'},{label:'后端成交占比 (%)',data:[34.7,29.5,21.6,14.2],backgroundColor:'#2563eb',borderRadius:5,yAxisID:'y'},{type:'line',label:'TGI 偏好指数 (基准=100)',data:[129,120,63,100],borderColor:'#e11d48',backgroundColor:'#e11d48',borderWidth:2.5,pointRadius:5,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11}}}},scales:{y:{beginAtZero:true,max:42,ticks:{callback:v=>v+'%'},title:{display:true,text:'占比 (%)'}},y1:{position:'right',beginAtZero:true,max:150,grid:{drawOnChartArea:false},title:{display:true,text:'TGI 指数'}}}}});
 });
 </script>
 </body></html>

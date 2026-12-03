@@ -49,8 +49,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding-top:10px;}
     <span style="font-weight:600;color:#e2e8f0;">吴幸晖 · 商业数据分析作品集</span>
   </div>
   <div style="font-size:12px;color:#cbd5e1;background:rgba(255,255,255,0.08);padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">
-    🛡️ <strong>纯仿真演示版</strong>：业务场景已泛化为「在线教育 / SaaS 订阅体验营」，全量数据均由算法独立随机仿真生成，零真实商业数据与个人隐私
-  </div>
+    🛡️ <strong>合规脱敏说明</strong>：本报告分析框架、指标口径与核心业务结论方向还原自真实工作实战；为遵守企业数据安全规范，公开版已对业务题材、人员姓名及绝对数值作泛化与仿真脱敏处理。</div>
 </div>
 
 <div class="wrap"><div class="container">
@@ -91,9 +90,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding-top:10px;}
 
   <div class="g2eq">
     <div class="card">
-      <h2>五大退费真实根因占比分布（对比审批表模糊原因）</h2>
-      <p class="card-sub">通过过程记录与回访标签还原真实流失结构，而非仅依赖“不想学了”等表层审批理由</p>
-      <div class="chart-box" style="height:250px;"><canvas id="causeChart"></canvas></div>
+      <h2>穿透表象：审批表表层填报 vs 过程二次打标真实根因对比</h2>
+      <p class="card-sub">审批单有 68% 笼统归为“没时间/不想学”，穿透过程记录后才能定位真正可落地的改进点</p>
+      <div class="chart-box" style="height:255px;"><canvas id="causeChart"></canvas></div>
     </div>
     <div class="card">
       <h2>核心归因洞察：从“事后审批归档”转向“事前预警干预”</h2>
@@ -159,7 +158,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding-top:10px;}
 <script>
 window.addEventListener('load',function(){
   new Chart(document.getElementById('salesChart').getContext('2d'),{type:'bar',data:{labels:['顾问S01','顾问S02','顾问S03','顾问S04','顾问S05','顾问S06','顾问S07','顾问S08','顾问S09','顾问S10','顾问S11','顾问S12'],datasets:[{label:'净留存单数',data:[34,29,28,26,25,24,22,22,21,20,18,16],backgroundColor:'#1e3a8a',borderRadius:5},{label:'退单数',data:[1,4,2,2,1,2,0,3,2,3,2,3],backgroundColor:'#f59e0b',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true}},plugins:{legend:{position:'top',align:'end'}}}});
-  new Chart(document.getElementById('causeChart').getContext('2d'),{type:'bar',data:{labels:['预期与定位错位','排期/时间冲突','预算与冲动冷却','延期动机耗竭','门槛与服务波动'],datasets:[{label:'退单占比 (%)',data:[28,24,20,16,12],backgroundColor:['#2563eb','#f59e0b','#7c3aed','#059669','#e11d48'],borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+'%'}}},scales:{x:{beginAtZero:true,max:35,ticks:{callback:v=>v+'%'}}}}});
+  new Chart(document.getElementById('causeChart').getContext('2d'),{type:'bar',data:{labels:['预期与定位错位','排期/时间冲突','预算与冲动冷却','延期动机耗竭','门槛与服务波动','笼统“个人/不想学”'],datasets:[{label:'审批表原始填报 (%)',data:[8,16,8,0,0,68],backgroundColor:'#cbd5e1',borderRadius:4},{label:'过程穿透真实根因 (%)',data:[28,24,20,16,12,0],backgroundColor:'#2563eb',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.x+'%'}}},scales:{x:{beginAtZero:true,max:75,ticks:{callback:v=>v+'%'}}}}});
 });
 </script>
 </body></html>
